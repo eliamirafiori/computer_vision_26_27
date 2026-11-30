@@ -26,6 +26,10 @@ $$
 
 **Limitation:** Traditional segmentation relies purely on low-level pixel intensities. If an object has multiple colors or uneven lighting, it gets split into disconnected regions—and the algorithm has no concept of *what* the segmented object is.
 
+```shell
+python main.py -i ./assets/test_image_01.jpg
+```
+
 ## Semantic Segmentation
 
 In the second part of `main.py`, we use pre-trained Deep Learning models from `torchvision.models.segmentation` to predict a dense, pixel-wise class map.
@@ -92,6 +96,11 @@ Both models are pre-trained on COCO (Pascal VOC categories) and predict **20 obj
 
 4. **Visualization:** Map each class ID to an RGB color lookup table (`COLORS[classMap]`), resize back to the original image dimensions using `cv2.INTER_NEAREST`, and blend the colored mask with the input image.
 
+
+```shell
+python main.py -i ./assets/test_image_02.jpg
+```
+
 ## Extending Classes with Fine-Tuning
 
 Pre-trained models only recognize the $21$ classes they were trained on. If we pass a close-up flower photo, it will likely be misclassified as `pottedplant` or `__background__`. In the third part of `main.py`, we extend the lightweight **LR-ASPP MobileNetV3-Large** model from **$21$ to $22$ classes** by adding a new **`flower`** class (index `21`) without forgetting the original $21$ categories.
@@ -123,3 +132,7 @@ To prevent **catastrophic forgetting**, we use a **frozen 21-class teacher model
 ### 3. Saving and Running Inference
 
 Once fine-tuning completes, the updated weights are saved to `lraspp_22classes_flower.pth`, and we run inference on the input image with a new $22$-class legend (`EXTENDED_CLASSES`) to segment both everyday COCO objects and flowers simultaneously.
+
+```shell
+python main.py -e 10 -i ./assets/test_image_03.jpg
+```

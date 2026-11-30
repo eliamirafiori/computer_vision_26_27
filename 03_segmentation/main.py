@@ -113,7 +113,7 @@ sem_mask = COLORS[classMap]
 sem_mask = cv2.resize(
     sem_mask, (image.shape[1], image.shape[0]), interpolation=cv2.INTER_NEAREST
 )
-blended = ((0.4 * image) + (0.6 * sem_mask)).astype("uint8")
+blended = ((0.2 * image) + (0.8 * sem_mask)).astype("uint8")
 
 # Display 21-class results with Matplotlib
 fig2, axes2 = plt.subplots(
@@ -174,7 +174,7 @@ if not os.path.exists(seg_dir):
     os.remove(tgz_path)
 
 # Use a compact subset of 160 flower images for fast fine-tuning
-train_files = flower_ds._image_files[:160]
+train_files = flower_ds._image_files # [:160]
 img_size = (256, 256)
 batch_size = 8
 
@@ -289,7 +289,7 @@ ext_mask = EXT_COLORS[ext_classMap]
 ext_mask = cv2.resize(
     ext_mask, (image.shape[1], image.shape[0]), interpolation=cv2.INTER_NEAREST
 )
-ext_blended = ((0.4 * image) + (0.6 * ext_mask)).astype("uint8")
+ext_blended = ((0.2 * image) + (0.8 * ext_mask)).astype("uint8")
 
 # Display 22-class extended segmentation results with Matplotlib
 fig3, axes3 = plt.subplots(
