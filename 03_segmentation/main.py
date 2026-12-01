@@ -186,7 +186,7 @@ normalize = transforms.Compose(
 )
 
 optimizer = torch.optim.Adam(
-    filter(lambda p: p.requires_grad, student.parameters()), lr=1e-3
+    filter(lambda p: p.requires_grad, student.parameters()), lr=1e-5
 )
 criterion = nn.CrossEntropyLoss()
 
